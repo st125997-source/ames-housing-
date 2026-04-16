@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EstateScope - Ames Price Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="grain"></div>
+
+  <main class="page">
+    <section class="hero card reveal">
+      <p class="eyebrow">Ames Housing Intelligence</p>
+      <h1>EstateScope</h1>
+      <p class="subtitle">
+        A design-forward Flask app for predicting house prices from 8 curated, high-impact features.
+      </p>
+      <div class="hero-chips">
+        <span>Random Forest</span>
+        <span>8 Features</span>
+        <span>Model-Driven Inference</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <form id="predict-form" class="card reveal delay-1">
+        <h2>Property Inputs</h2>
+        <p class="muted">Enter values below and run an instant price estimate.</p>
+
+        <div class="form-grid">
+          {% for feature in features %}
+          <label>
+            <span>{{ feature }}</span>
+            <input type="number" step="any" name="{{ feature }}" value="{{ defaults[feature] }}" required />
+          </label>
+          {% endfor %}
+        </div>
+
+        <button type="submit">Predict Sale Price</button>
+      </form>
+
+      <aside class="card reveal delay-2">
+        <h2>Prediction</h2>
+        <p class="muted">Result from the trained 8-feature model.</p>
+        <p id="price" class="price">$ --</p>
+        <p id="status" class="status">Ready</p>
+
+        <div class="divider"></div>
+        <h3>Model Snapshot</h3>
+        <ul id="model-meta" class="meta"></ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

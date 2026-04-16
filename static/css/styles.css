@@ -1,0 +1,270 @@
+:root {
+  --bg: #f6f3ee;
+  --ink: #1f2b2a;
+  --muted: #5f6b67;
+  --brand: #0f766e;
+  --brand-2: #e07a1f;
+  --card: rgba(255, 255, 255, 0.72);
+  --line: rgba(31, 43, 42, 0.12);
+  --shadow: 0 24px 50px rgba(25, 35, 33, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 15% 15%, #fff9f0 0%, transparent 42%),
+              radial-gradient(circle at 85% 5%, #e3f7f3 0%, transparent 35%),
+              var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page {
+  width: min(1120px, 92vw);
+  margin: 3rem auto;
+  position: relative;
+  z-index: 2;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(18px);
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.orb-a {
+  width: 260px;
+  height: 260px;
+  background: #ffd49f;
+  top: -50px;
+  left: -70px;
+  animation: driftA 10s ease-in-out infinite;
+}
+
+.orb-b {
+  width: 340px;
+  height: 340px;
+  background: #91e4d9;
+  bottom: -120px;
+  right: -90px;
+  animation: driftB 12s ease-in-out infinite;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.035) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 2rem 2rem 1.8rem;
+  margin-bottom: 1.4rem;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+h1 {
+  margin: 0.35rem 0 0.4rem;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+.hero-chips {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.hero-chips span {
+  padding: 0.42rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.86rem;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem;
+}
+
+#predict-form,
+aside {
+  padding: 1.4rem;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.72rem;
+  margin: 1rem 0;
+}
+
+label {
+  display: grid;
+  gap: 0.36rem;
+}
+
+label span {
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 12px;
+  padding: 0.7rem 0.75rem;
+  font: inherit;
+}
+
+input:focus {
+  outline: 2px solid rgba(15, 118, 110, 0.25);
+  border-color: var(--brand);
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 0.86rem 0.95rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(95deg, var(--brand), #0f5f65);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px rgba(15, 118, 110, 0.25);
+}
+
+.price {
+  font-size: clamp(1.8rem, 4vw, 2.55rem);
+  margin: 0.5rem 0 0.3rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 1rem 0;
+}
+
+.meta {
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--muted);
+  display: grid;
+  gap: 0.3rem;
+}
+
+.reveal {
+  animation: revealUp 0.7s ease both;
+}
+
+.delay-1 {
+  animation-delay: 0.08s;
+}
+
+.delay-2 {
+  animation-delay: 0.16s;
+}
+
+@keyframes revealUp {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes driftA {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, 24px); }
+}
+
+@keyframes driftB {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-24px, -18px); }
+}
+
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .page {
+    margin: 1.3rem auto;
+  }
+
+  .hero,
+  #predict-form,
+  aside {
+    padding: 1rem;
+    border-radius: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
